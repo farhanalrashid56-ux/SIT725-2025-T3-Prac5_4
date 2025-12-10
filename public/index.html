@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head><title>Books Catalog</title></head>
+  <body>
+    <h1>Books Catalog</h1>
+    <ul id="book-list"></ul>
+
+    <script>
+      window.onload = async () => {
+        const res = await fetch("/api/books");
+        const books = await res.json();
+        const list = document.getElementById("book-list");
+
+        books.forEach(book => {
+          const li = document.createElement("li");
+          li.textContent = `${book.title} — ${book.author}`;
+          list.appendChild(li);
+        });
+      };
+    </script>
+  </body>
+</html>
